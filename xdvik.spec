@@ -20,6 +20,11 @@ Patch1:		xdvik-22.84.14-fix-str-fmt.patch
 BuildRoot: 	%{_tmppath}/%{name}-buildroot
 Conflicts: 	tetex-xdvi
 Conflicts: 	xdvi
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires: 	libt1lib >= 5.0.2
 BuildRequires: 	X11-devel
 BuildRequires:  bison
