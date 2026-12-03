@@ -1,7 +1,7 @@
 Summary:	An X viewer for DVI files
 Name:		xdvik
 Version:	22.84.16
-Release:	3
+Release:	4
 Url: 		https://xdvi.sourceforge.net/
 # encodings.c is GPLv2+ and LGPL and MIT
 # read-mapfile.c tfmload.c are from dvips
