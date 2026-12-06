@@ -38,8 +38,8 @@ part of the texk project (deployed e.g. in teTeX).
 
 %prep
 %setup -q
-%patch0 -p1 -b .zerofix
-%patch1 -p0 -b .str
+%patch 0 -p1 -b .zerofix
+%patch 1 -p0 -b .str
 
 %build
 %configure2_5x --with-system-t1lib
