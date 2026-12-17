@@ -42,6 +42,8 @@ part of the texk project (deployed e.g. in teTeX).
 %patch 1 -p0 -b .str
 
 %build
+export CFLAGS="%{optflags} -std=gnu17"
+export CXXFLAGS="%{optflags} -std=gnu17"
 %configure2_5x --with-system-t1lib
 %make
 
@@ -166,7 +168,7 @@ rm -rf %{buildroot}
 * Sun Feb 12 2006 Eskild Hustvedt <eskild@mandriva.org> 22.84.8-4mdk
 - Added patch0 (use www-browser)
 
-* Thu Sep 29 2005 Nicolas Lécureuil <neoclust@mandriva.org> 22.84.8-3mdk
+* Thu Sep 29 2005 Nicolas LÃ©cureuil <neoclust@mandriva.org> 22.84.8-3mdk
 - Fix BuildRequires thanks to pterjan
 - %%mkrel
 
