@@ -25,8 +25,13 @@ BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
-BuildRequires: 	libt1lib >= 5.0.2
-BuildRequires: 	X11-devel
+BuildRequires:	t1lib-devel >= 5.0.2
+BuildRequires:	pkgconfig(x11)
+BuildRequires:	pkgconfig(xext)
+BuildRequires:	pkgconfig(xt)
+BuildRequires:	pkgconfig(xmu)
+BuildRequires:	pkgconfig(xaw7)
+BuildRequires:	pkgconfig(xpm)
 BuildRequires:  bison
 
 %description
@@ -42,8 +47,9 @@ part of the texk project (deployed e.g. in teTeX).
 %patch 1 -p0 -b .str
 
 %build
-export CFLAGS="%{optflags} -std=gnu17"
-export CXXFLAGS="%{optflags} -std=gnu17"
+# A bitmap probe in the shipped configure script uses an implicit-int main().
+export CFLAGS="%{optflags} -std=gnu89 -Wno-incompatible-function-pointer-types"
+export CXXFLAGS="%{optflags} -std=gnu89 -Wno-incompatible-function-pointer-types"
 %configure2_5x --with-system-t1lib
 %make
 
