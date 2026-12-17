@@ -51,7 +51,9 @@ part of the texk project (deployed e.g. in teTeX).
 export CFLAGS="%{optflags} -std=gnu89 -Wno-incompatible-function-pointer-types"
 export CXXFLAGS="%{optflags} -std=gnu89 -Wno-incompatible-function-pointer-types"
 %configure2_5x --with-system-t1lib
-%make
+# gui/libgui.a is built by two recursive makes. Parallel ar and ranlib
+# on that archive bus-errored on aarch64.
+%make -j1
 
 %install
 rm -rf %{buildroot}
